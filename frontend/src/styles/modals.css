@@ -21,6 +21,10 @@
   border-radius: var(--radius-lg);
   padding: 26px;
   box-shadow: 0 20px 50px rgba(7, 20, 38, 0.28);
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-ease),
+    border-color var(--theme-transition-duration) var(--theme-transition-ease),
+    color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .modal-header {
@@ -64,6 +68,9 @@
   border-radius: var(--radius-md);
   border: 1px solid var(--border-card);
   background-color: var(--surface-page);
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-ease),
+    border-color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .modal-item__title {

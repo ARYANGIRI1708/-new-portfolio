@@ -18,7 +18,9 @@ body {
   background-color: var(--surface-page);
   color: var(--text-heading);
   min-height: 100vh;
-  transition: background-color 0.28s ease, color 0.28s ease;
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-ease),
+    color var(--theme-transition-duration) var(--theme-transition-ease);
   overflow-x: hidden;
 }
 
@@ -43,7 +45,7 @@ img {
   display: flex;
   flex-direction: column;
   background-color: var(--surface-page);
-  transition: background-color 0.28s ease;
+  transition: background-color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .portfolio-main {
@@ -77,5 +79,46 @@ img {
   to {
     opacity: 1;
     transform: translate(-50%, 0);
+  }
+}
+
+/* Respect user motion preferences */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --theme-transition-duration: 0.01ms;
+  }
+
+  .theme-toggle,
+  .theme-toggle__icon,
+  .theme-toggle__knob,
+  .navbar,
+  .navbar__links--open,
+  .portfolio-shell,
+  .hero,
+  .hero__bg-waves path,
+  .hero__stripe,
+  .hero__dot,
+  .hero__accent-pill,
+  .hero__circle-frame,
+  .hero__circle-ring,
+  .hero__badge,
+  .hero__title,
+  .hero__title-accent,
+  .hero__subtitle,
+  .cards-section,
+  .summary-card,
+  .summary-card__icon-wrap,
+  .summary-card__title,
+  .summary-card__desc,
+  .summary-card__arrow,
+  .portfolio-section,
+  .portfolio-section--alt,
+  .section-card,
+  .portfolio-footer,
+  .modal-panel,
+  .modal-item,
+  body {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
   }
 }

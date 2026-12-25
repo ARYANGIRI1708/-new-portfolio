@@ -2,7 +2,7 @@
   width: 100%;
   background-color: var(--surface-page);
   padding: 28px 0 36px;
-  transition: background-color 0.28s ease;
+  transition: background-color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .cards-section__inner {
@@ -32,9 +32,9 @@
   min-height: 112px;
   transition:
     transform 0.2s ease,
-    box-shadow 0.2s ease,
-    border-color 0.25s ease,
-    background-color 0.28s ease;
+    box-shadow var(--theme-transition-duration) var(--theme-transition-ease),
+    border-color var(--theme-transition-duration) var(--theme-transition-ease),
+    background-color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .summary-card:hover {
@@ -53,7 +53,7 @@
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  transition: background-color 0.28s ease;
+  transition: background-color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .summary-card__icon-wrap svg {
@@ -75,12 +75,14 @@
   font-weight: 700;
   color: var(--text-card-title);
   line-height: 1.25;
+  transition: color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .summary-card__desc {
   font-size: 0.815rem;
   line-height: 1.42;
   color: var(--text-card-body);
+  transition: color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .summary-card__arrow {
@@ -95,7 +97,9 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  transition: transform 0.18s ease, background-color 0.28s ease;
+  transition:
+    transform 0.18s ease,
+    background-color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .summary-card:hover .summary-card__arrow {

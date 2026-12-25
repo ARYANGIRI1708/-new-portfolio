@@ -32,6 +32,11 @@
   /* Layout */
   --container-max: 1280px;
   --navbar-height: 70px;
+
+  /* Theme Transition Tokens */
+  --theme-transition-duration: 0.42s;
+  --theme-transition-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --toggle-slide-ease: cubic-bezier(0.34, 1.32, 0.64, 1);
 }
 
 /* Light Theme (Default — Exact Top Reference Panel) */

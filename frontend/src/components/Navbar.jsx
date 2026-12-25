@@ -55,15 +55,19 @@ export function Navbar({
         <div className="navbar__actions">
           <button
             type="button"
-            className="theme-toggle"
+            className={`theme-toggle theme-toggle--${theme}`}
             onClick={onToggleTheme}
             aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
+            aria-pressed={theme === 'dark'}
             title={`Switch to ${theme === 'light' ? 'dark' : 'light'} theme`}
           >
-            <span className="theme-toggle__icon">
-              {theme === 'light' ? <SunIcon /> : <MoonIcon />}
+            <span className="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true">
+              <MoonIcon />
             </span>
-            <span className="theme-toggle__knob" />
+            <span className="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true">
+              <SunIcon />
+            </span>
+            <span className="theme-toggle__knob" aria-hidden="true" />
           </button>
 
           <button
