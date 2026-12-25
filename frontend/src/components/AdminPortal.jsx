@@ -255,20 +255,22 @@ export function AdminPortal({ onNavigateHome }) {
         ) : (
           <div className="admin-card">
             <span className="admin-card__badge">Secure Admin Access</span>
-            <h1 className="admin-card__title">
-              {mode === 'setup'
-                ? 'Initialize Admin Account'
-                : mode === 'recover'
-                  ? 'Recover Admin Access'
-                  : 'Administrator Login'}
-            </h1>
-            <p className="admin-card__subtitle">
-              {mode === 'setup'
-                ? 'Use your server ADMIN_SECRET_KEY once to set a strong admin password.'
-                : mode === 'recover'
-                  ? 'Reset your admin password using ADMIN_RECOVERY_KEY. All active sessions will be revoked.'
-                  : 'Sign in to access protected portfolio administration routes.'}
-            </p>
+            <div key={`heading-${mode}`} className="admin-panel-transition">
+              <h1 className="admin-card__title">
+                {mode === 'setup'
+                  ? 'Initialize Admin Account'
+                  : mode === 'recover'
+                    ? 'Recover Admin Access'
+                    : 'Administrator Login'}
+              </h1>
+              <p className="admin-card__subtitle">
+                {mode === 'setup'
+                  ? 'Use your server ADMIN_SECRET_KEY once to set a strong admin password.'
+                  : mode === 'recover'
+                    ? 'Reset your admin password using ADMIN_RECOVERY_KEY. All active sessions will be revoked.'
+                    : 'Sign in to access protected portfolio administration routes.'}
+              </p>
+            </div>
 
             <div className="admin-tabs" role="tablist">
               {!authStatus.initialized && (
@@ -314,84 +316,24 @@ export function AdminPortal({ onNavigateHome }) {
             {error && <p className="admin-error" style={{ marginBottom: 14 }}>{error}</p>}
             {notice && <p className="admin-success" style={{ marginBottom: 14 }}>{notice}</p>}
 
-            {mode === 'setup' && (
-              <form className="contact-form" onSubmit={handleSetup}>
-                <div className="contact-field">
-                  <label htmlFor="setup-username">Username</label>
-                  <input
-                    id="setup-username"
-                    type="text"
-                    required
-                    minLength={3}
-                    value={form.username}
-                    onChange={(e) => setForm((p) => ({ ...p, username: e.target.value }))}
-                  />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="setup-secret">ADMIN_SECRET_KEY</label>
-                  <input
-                    id="setup-secret"
-                    type="password"
-                    required
-                    value={form.adminSecretKey}
-                    onChange={(e) => setForm((p) => ({ ...p, adminSecretKey: e.target.value }))}
-                    placeholder="Enter server secret key"
-                  />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="setup-password">New Admin Password (min 10 chars)</label>
-                  <input
-                    id="setup-password"
-                    type="password"
-                    required
-                    minLength={10}
-                    value={form.password}
-                    onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
-                    placeholder="Create a strong password"
-                  />
-                </div>
-                <button type="submit" className="btn btn--primary" disabled={submitting}>
-                  {submitting ? 'Initializing...' : 'Initialize & Sign In'}
-                </button>
-              </form>
-            )}
-
-            {mode === 'login' && (
-              <form className="contact-form" onSubmit={handleLogin}>
-                <div className="admin-tabs" style={{ marginBottom: 6 }}>
-                  <button
-                    type="button"
-                    className={`admin-tab ${loginMode === 'password' ? 'admin-tab--active' : ''}`}
-                    onClick={() => setLoginMode('password')}
-                  >
-                    Password
-                  </button>
-                  <button
-                    type="button"
-                    className={`admin-tab ${loginMode === 'secret' ? 'admin-tab--active' : ''}`}
-                    onClick={() => setLoginMode('secret')}
-                  >
-                    Secret Key
-                  </button>
-                </div>
-
-                {loginMode === 'password' ? (
+            <div key={mode} className="admin-panel-transition">
+              {mode === 'setup' && (
+                <form className="contact-form" onSubmit={handleSetup}>
                   <div className="contact-field">
-                    <label htmlFor="login-password">Admin Password</label>
+                    <label htmlFor="setup-username">Username</label>
                     <input
-                      id="login-password"
-                      type="password"
+                      id="setup-username"
+                      type="text"
                       required
-                      value={form.password}
-                      onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
-                      placeholder="Enter admin password"
+                      minLength={3}
+                      value={form.username}
+                      onChange={(e) => setForm((p) => ({ ...p, username: e.target.value }))}
                     />
                   </div>
-                ) : (
                   <div className="contact-field">
-                    <label htmlFor="login-secret">ADMIN_SECRET_KEY</label>
+                    <label htmlFor="setup-secret">ADMIN_SECRET_KEY</label>
                     <input
-                      id="login-secret"
+                      id="setup-secret"
                       type="password"
                       required
                       value={form.adminSecretKey}
@@ -399,44 +341,108 @@ export function AdminPortal({ onNavigateHome }) {
                       placeholder="Enter server secret key"
                     />
                   </div>
-                )}
+                  <div className="contact-field">
+                    <label htmlFor="setup-password">New Admin Password (min 10 chars)</label>
+                    <input
+                      id="setup-password"
+                      type="password"
+                      required
+                      minLength={10}
+                      value={form.password}
+                      onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
+                      placeholder="Create a strong password"
+                    />
+                  </div>
+                  <button type="submit" className="btn btn--primary" disabled={submitting}>
+                    {submitting ? 'Initializing...' : 'Initialize & Sign In'}
+                  </button>
+                </form>
+              )}
 
-                <button type="submit" className="btn btn--primary" disabled={submitting}>
-                  {submitting ? 'Signing In...' : 'Sign In'}
-                </button>
-              </form>
-            )}
+              {mode === 'login' && (
+                <form className="contact-form" onSubmit={handleLogin}>
+                  <div className="admin-tabs" style={{ marginBottom: 6 }}>
+                    <button
+                      type="button"
+                      className={`admin-tab ${loginMode === 'password' ? 'admin-tab--active' : ''}`}
+                      onClick={() => setLoginMode('password')}
+                    >
+                      Password
+                    </button>
+                    <button
+                      type="button"
+                      className={`admin-tab ${loginMode === 'secret' ? 'admin-tab--active' : ''}`}
+                      onClick={() => setLoginMode('secret')}
+                    >
+                      Secret Key
+                    </button>
+                  </div>
 
-            {mode === 'recover' && (
-              <form className="contact-form" onSubmit={handleRecover}>
-                <div className="contact-field">
-                  <label htmlFor="recover-key">ADMIN_RECOVERY_KEY</label>
-                  <input
-                    id="recover-key"
-                    type="password"
-                    required
-                    value={form.recoveryKey}
-                    onChange={(e) => setForm((p) => ({ ...p, recoveryKey: e.target.value }))}
-                    placeholder="Enter server recovery key"
-                  />
-                </div>
-                <div className="contact-field">
-                  <label htmlFor="recover-password">New Password (min 10 chars)</label>
-                  <input
-                    id="recover-password"
-                    type="password"
-                    required
-                    minLength={10}
-                    value={form.newPassword}
-                    onChange={(e) => setForm((p) => ({ ...p, newPassword: e.target.value }))}
-                    placeholder="Enter new strong password"
-                  />
-                </div>
-                <button type="submit" className="btn btn--primary" disabled={submitting}>
-                  {submitting ? 'Resetting...' : 'Reset Admin Password'}
-                </button>
-              </form>
-            )}
+                  <div key={loginMode} className="admin-field-transition">
+                    {loginMode === 'password' ? (
+                      <div className="contact-field">
+                        <label htmlFor="login-password">Admin Password</label>
+                        <input
+                          id="login-password"
+                          type="password"
+                          required
+                          value={form.password}
+                          onChange={(e) => setForm((p) => ({ ...p, password: e.target.value }))}
+                          placeholder="Enter admin password"
+                        />
+                      </div>
+                    ) : (
+                      <div className="contact-field">
+                        <label htmlFor="login-secret">ADMIN_SECRET_KEY</label>
+                        <input
+                          id="login-secret"
+                          type="password"
+                          required
+                          value={form.adminSecretKey}
+                          onChange={(e) => setForm((p) => ({ ...p, adminSecretKey: e.target.value }))}
+                          placeholder="Enter server secret key"
+                        />
+                      </div>
+                    )}
+                  </div>
+
+                  <button type="submit" className="btn btn--primary" disabled={submitting}>
+                    {submitting ? 'Signing In...' : 'Sign In'}
+                  </button>
+                </form>
+              )}
+
+              {mode === 'recover' && (
+                <form className="contact-form" onSubmit={handleRecover}>
+                  <div className="contact-field">
+                    <label htmlFor="recover-key">ADMIN_RECOVERY_KEY</label>
+                    <input
+                      id="recover-key"
+                      type="password"
+                      required
+                      value={form.recoveryKey}
+                      onChange={(e) => setForm((p) => ({ ...p, recoveryKey: e.target.value }))}
+                      placeholder="Enter server recovery key"
+                    />
+                  </div>
+                  <div className="contact-field">
+                    <label htmlFor="recover-password">New Password (min 10 chars)</label>
+                    <input
+                      id="recover-password"
+                      type="password"
+                      required
+                      minLength={10}
+                      value={form.newPassword}
+                      onChange={(e) => setForm((p) => ({ ...p, newPassword: e.target.value }))}
+                      placeholder="Enter new strong password"
+                    />
+                  </div>
+                  <button type="submit" className="btn btn--primary" disabled={submitting}>
+                    {submitting ? 'Resetting...' : 'Reset Admin Password'}
+                  </button>
+                </form>
+              )}
+            </div>
           </div>
         )}
       </main>

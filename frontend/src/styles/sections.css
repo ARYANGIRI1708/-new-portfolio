@@ -25,6 +25,45 @@
   padding: 0 36px;
 }
 
+/* One-shot staggered reveal on section heading and cards (no layout shift) */
+.portfolio-section .section-heading,
+.portfolio-section .section-card {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 0.5s var(--motion-ease),
+    transform 0.5s var(--motion-ease),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-ease),
+    border-color var(--theme-transition-duration) var(--theme-transition-ease),
+    background-color var(--theme-transition-duration) var(--theme-transition-ease),
+    color var(--theme-transition-duration) var(--theme-transition-ease);
+}
+
+.portfolio-section.is-revealed .section-heading,
+.portfolio-section.is-revealed .section-card {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Subtle stagger across cards inside each section */
+.portfolio-section.is-revealed .section-card:nth-child(2) { transition-delay: 55ms; }
+.portfolio-section.is-revealed .section-card:nth-child(3) { transition-delay: 110ms; }
+.portfolio-section.is-revealed .section-card:nth-child(4) { transition-delay: 165ms; }
+.portfolio-section.is-revealed .section-card:nth-child(5) { transition-delay: 220ms; }
+
+/* Sections silently skipped during direct long-distance jumps */
+.portfolio-section.is-revealed--instant .section-heading,
+.portfolio-section.is-revealed--instant .section-card {
+  transition-duration: 0ms, 0ms, var(--theme-transition-duration), var(--theme-transition-duration), var(--theme-transition-duration), var(--theme-transition-duration);
+  transition-delay: 0ms !important;
+}
+
+.portfolio-section.is-revealed .section-card:hover {
+  transition-delay: 0ms;
+  transition-duration: 0.2s, 0.2s, 0.25s, 0.25s, var(--theme-transition-duration), var(--theme-transition-duration);
+  transform: translateY(-2px);
+}
+
 .section-heading {
   display: flex;
   flex-direction: column;
@@ -597,8 +636,59 @@
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 14px;
   font-size: 0.86rem;
+}
+
+.portfolio-footer__actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.portfolio-footer__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background-color: rgba(255, 255, 255, 0.06);
+  color: rgba(255, 255, 255, 0.92);
+  font-family: var(--font-display);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    border-color 0.22s ease,
+    color 0.22s ease,
+    transform 0.18s ease;
+}
+
+.portfolio-footer__link:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #ffffff;
+  transform: translateY(-1px);
+}
+
+.portfolio-footer__link:active {
+  transform: translateY(0);
+}
+
+.portfolio-footer__link:focus-visible {
+  outline: 2px solid #a9c7f0;
+  outline-offset: 2px;
+}
+
+.portfolio-footer__icon {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
 }
 
 /* --------------------------------------------------------------------------
@@ -638,5 +728,16 @@
   .portfolio-section__inner,
   .portfolio-footer__inner {
     padding: 0 16px;
+  }
+
+  .portfolio-footer__inner {
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+    gap: 12px;
+  }
+
+  .portfolio-footer__actions {
+    justify-content: center;
   }
 }

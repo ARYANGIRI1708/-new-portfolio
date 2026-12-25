@@ -62,6 +62,19 @@
   border-radius: var(--radius-lg);
   padding: 32px;
   box-shadow: var(--shadow-card);
+  animation: authFadeScale var(--motion-duration) var(--motion-ease) both;
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-ease),
+    border-color var(--theme-transition-duration) var(--theme-transition-ease),
+    box-shadow var(--theme-transition-duration) var(--theme-transition-ease);
+}
+
+.admin-panel-transition {
+  animation: authFadeScale var(--motion-duration) var(--motion-ease) both;
+}
+
+.admin-field-transition {
+  animation: authFadeScale var(--motion-duration-fast) var(--motion-ease) both;
 }
 
 .admin-card--wide {
@@ -117,11 +130,24 @@
   padding: 8px 12px;
   border-radius: var(--radius-pill);
   cursor: pointer;
+  transition:
+    background-color var(--motion-duration-fast) var(--motion-ease),
+    color var(--motion-duration-fast) var(--motion-ease),
+    box-shadow var(--motion-duration-fast) var(--motion-ease);
+}
+
+.admin-tab:hover:not(.admin-tab--active) {
+  color: var(--text-card-title);
 }
 
 .admin-tab--active {
   background-color: var(--color-navy-primary);
   color: #ffffff;
+  box-shadow: 0 2px 8px rgba(11, 31, 58, 0.18);
+}
+
+[data-theme='dark'] .admin-tab--active {
+  background-color: var(--surface-btn-primary);
 }
 
 .admin-error {
@@ -132,6 +158,7 @@
   color: #9b1c1c;
   font-size: 0.85rem;
   font-weight: 500;
+  animation: authFadeScale var(--motion-duration-fast) var(--motion-ease) both;
 }
 
 .admin-success {
@@ -142,6 +169,7 @@
   color: var(--text-badge);
   font-size: 0.85rem;
   font-weight: 500;
+  animation: authFadeScale var(--motion-duration-fast) var(--motion-ease) both;
 }
 
 .admin-status-grid {

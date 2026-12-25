@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { sendContactMessage } from '../services/api';
 import {
+  ArrowUpIcon,
   BriefcaseIcon,
   CodeDiamondIcon,
   ExternalLinkIcon,
@@ -10,6 +11,7 @@ import {
   LinkedInIcon,
   MailIcon,
   PhoneIcon,
+  ShieldIcon,
   TrophyIcon,
 } from './Icons';
 import '../styles/sections.css';
@@ -486,12 +488,40 @@ export function ContactSection({ profile, socialLinks = [] }) {
   );
 }
 
-export function PortfolioFooter({ brandName, footerText }) {
+export function PortfolioFooter({ brandName, onBackToTop }) {
+  const handleBackToTop = () => {
+    if (onBackToTop) {
+      onBackToTop();
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+
   return (
     <footer className="portfolio-footer">
       <div className="portfolio-footer__inner">
         <span>© {new Date().getFullYear()} {brandName}. All rights reserved.</span>
-        <span>{footerText || 'Built with React, Vite & FastAPI'}</span>
+
+        <nav className="portfolio-footer__actions" aria-label="Footer navigation">
+          <button
+            type="button"
+            className="portfolio-footer__link"
+            onClick={handleBackToTop}
+          >
+            <ArrowUpIcon className="portfolio-footer__icon" aria-hidden="true" />
+            <span>Back to Top</span>
+          </button>
+
+          <a
+            href="/admin"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="portfolio-footer__link"
+          >
+            <ShieldIcon className="portfolio-footer__icon" aria-hidden="true" />
+            <span>Admin</span>
+          </a>
+        </nav>
       </div>
     </footer>
   );

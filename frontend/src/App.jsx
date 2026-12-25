@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { AdminPortal } from './components/AdminPortal';
 import { Hero } from './components/Hero';
 import { HighlightCards } from './components/HighlightCards';
@@ -48,6 +48,9 @@ export default function App() {
   const [visibility, setVisibility] = useState(getSectionVisibility);
   const [activeSection, setActiveSection] = useState('home');
   const [toast, setToast] = useState('');
+  const navLockRef = useRef(null);
+  const navLockTimerRef = useRef(null);
+  const scrollEndHandlerRef = useRef(null);
 
   useEffect(() => {
     const onPopState = () => {
@@ -84,7 +87,24 @@ export default function App() {
     };
   }, [pathname]);
 
-  // Keep navbar underline synced with the visible section while scrolling
+  // Clean up any active programmatic scroll listener on unmount
+  const clearNavLock = useCallback(() => {
+    navLockRef.current = null;
+    if (navLockTimerRef.current) {
+      window.clearTimeout(navLockTimerRef.current);
+      navLockTimerRef.current = null;
+    }
+    if (scrollEndHandlerRef.current) {
+      window.removeEventListener('scrollend', scrollEndHandlerRef.current);
+      scrollEndHandlerRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => clearNavLock, [clearNavLock]);
+
+  // Keep navbar underline synced with the visible section while scrolling.
+  // Skips updates while a programmatic jump is in flight so intermediate
+  // sections never flicker or interrupt each other.
   useEffect(() => {
     if (pathname.startsWith('/admin')) return undefined;
     const sections = NAV_ITEMS.map((item) => document.getElementById(item.id)).filter(Boolean);
@@ -94,11 +114,13 @@ export default function App() {
 
     const observer = new IntersectionObserver(
       (entries) => {
+        if (navLockRef.current) return;
         const visible = entries
           .filter((entry) => entry.isIntersecting)
           .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
         if (visible.length > 0) {
-          setActiveSection(visible[0].target.id);
+          const nextId = visible[0].target.id;
+          setActiveSection((prev) => (prev === nextId ? prev : nextId));
         }
       },
       {
@@ -111,6 +133,47 @@ export default function App() {
     return () => observer.disconnect();
   }, [pathname, visibility]);
 
+  // One-shot staggered scroll reveal for portfolio sections & cards.
+  // Runs once per section so scrolling back and forth never replays animations.
+  useEffect(() => {
+    if (pathname.startsWith('/admin')) return undefined;
+    const sections = Array.from(document.querySelectorAll('.portfolio-section'));
+    if (!sections.length) return undefined;
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+      sections.forEach((section) => section.classList.add('is-revealed'));
+      return undefined;
+    }
+
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        if (navLockRef.current) return;
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-revealed');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      {
+        rootMargin: '0px 0px -12% 0px',
+        threshold: 0.08,
+      }
+    );
+
+    sections.forEach((section) => {
+      if (!section.classList.contains('is-revealed')) {
+        revealObserver.observe(section);
+      }
+    });
+
+    return () => revealObserver.disconnect();
+  }, [pathname, visibility, portfolio]);
+
   const showToast = (message) => {
     setToast(message);
     window.clearTimeout(window.__portfolioToastTimer);
@@ -118,15 +181,65 @@ export default function App() {
   };
 
   const handleSelectSection = (id) => {
+    clearNavLock();
     setActiveSection(id);
-    if (id === 'home') {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const scrollBehavior = prefersReduced ? 'auto' : 'smooth';
+
+    let targetTop = 0;
+    if (id !== 'home') {
+      const target = document.getElementById(id);
+      if (!target) return;
+
+      // Ensure the destination section (and any already-passed sections) are
+      // cleanly revealed with zero mid-jump flickering or intermediate animation storms.
+      const allSections = Array.from(document.querySelectorAll('.portfolio-section'));
+      const targetIndex = allSections.indexOf(target);
+      allSections.forEach((section, index) => {
+        if (index === targetIndex) {
+          section.classList.add('is-revealed');
+        } else if (index < targetIndex) {
+          section.classList.add('is-revealed', 'is-revealed--instant');
+        }
+      });
+
+      const navbar = document.querySelector('.navbar');
+      const navbarHeight = navbar ? navbar.getBoundingClientRect().height : 70;
+      targetTop = Math.max(
+        0,
+        Math.round(target.getBoundingClientRect().top + window.scrollY - navbarHeight)
+      );
+    }
+
+    // Lock the IntersectionObserver while scrolling to the target.
+    navLockRef.current = id;
+
+    const release = () => {
+      if (navLockRef.current === id) {
+        clearNavLock();
+        setActiveSection(id);
+      }
+    };
+
+    const distance = Math.abs(window.scrollY - targetTop);
+    if (prefersReduced || distance < 4) {
+      window.scrollTo({ top: targetTop, behavior: 'auto' });
+      release();
       return;
     }
-    const target = document.getElementById(id);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
+
+    const onScrollEnd = () => release();
+    scrollEndHandlerRef.current = onScrollEnd;
+    window.addEventListener('scrollend', onScrollEnd, { once: true });
+
+    // Fallback timer for browsers without scrollend or interrupted scrolls.
+    const estimatedMs = Math.min(1100, Math.max(450, Math.round(distance * 0.45)));
+    navLockTimerRef.current = window.setTimeout(release, estimatedMs);
+
+    window.scrollTo({ top: targetTop, behavior: scrollBehavior });
   };
 
   const handleDownloadResume = () => {
@@ -220,7 +333,7 @@ export default function App() {
 
       <PortfolioFooter
         brandName={portfolio.hero?.headline_name || portfolio.profile.full_name}
-        footerText={portfolio.site_settings?.footer_text}
+        onBackToTop={() => handleSelectSection('home')}
       />
 
       {toast && (
