@@ -173,7 +173,7 @@ export function ProjectsSection({ projects }) {
         {publishedProjects.length === 0 ? (
           <div className="section-card">
             <p className="project-card__desc">
-              No published projects yet. Add or publish a project from the Admin Dashboard.
+              No completed projects published yet.
             </p>
           </div>
         ) : (
@@ -266,7 +266,7 @@ export function CertificationsSection({ certifications }) {
               </div>
 
               <div className="cert-card__meta">
-                <span>{cert.issued_at || 'Date (Editable)'}</span>
+                <span>{cert.issued_at || ''}</span>
                 {(cert.credential_url || cert.file_url) && (
                   <a
                     href={cert.credential_url || cert.file_url}
@@ -324,8 +324,7 @@ export function ContactSection({ profile, socialLinks = [] }) {
           <article className="section-card contact-info">
             <h3 className="contact-info__title">Let&apos;s Connect</h3>
             <p className="contact-info__desc">
-              Replace these placeholder contact details with your real email and
-              phone number, or send a message using the form.
+              Feel free to reach out via email or send a message using the form.
             </p>
 
             <div className="contact-detail-list">
@@ -336,61 +335,71 @@ export function ContactSection({ profile, socialLinks = [] }) {
                 <div>
                   <div className="contact-detail__label">Email</div>
                   <div className="contact-detail__value">
-                    {profile.email || 'your.email@example.com'}
+                    {profile.email || 'giriaryan94@gmail.com'}
                   </div>
                 </div>
               </div>
 
-              <div className="contact-detail">
-                <span className="contact-detail__icon" aria-hidden="true">
-                  <PhoneIcon />
-                </span>
-                <div>
-                  <div className="contact-detail__label">Phone</div>
-                  <div className="contact-detail__value">
-                    {profile.phone || '+91 XXXXX XXXXX'}
+              {profile.phone && (
+                <div className="contact-detail">
+                  <span className="contact-detail__icon" aria-hidden="true">
+                    <PhoneIcon />
+                  </span>
+                  <div>
+                    <div className="contact-detail__label">Phone</div>
+                    <div className="contact-detail__value">
+                      {profile.phone}
+                    </div>
                   </div>
                 </div>
-              </div>
+              )}
             </div>
 
             <div className="contact-socials" aria-label="Contact social links">
-              <a
-                href={profile.github_url}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="GitHub"
-              >
-                <GitHubIcon />
-              </a>
-              <a
-                href={profile.linkedin_url}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="LinkedIn"
-              >
-                <LinkedInIcon />
-              </a>
-              <a
-                href={profile.leetcode_url}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="Coding Profile"
-              >
-                <CodeDiamondIcon />
-              </a>
-              <a
-                href={profile.instagram_url}
-                target="_blank"
-                rel="noreferrer"
-                className="contact-social-btn"
-                aria-label="Instagram"
-              >
-                <InstagramIcon />
-              </a>
+              {profile.github_url && (
+                <a
+                  href={profile.github_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-social-btn"
+                  aria-label="GitHub"
+                >
+                  <GitHubIcon />
+                </a>
+              )}
+              {profile.linkedin_url && (
+                <a
+                  href={profile.linkedin_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-social-btn"
+                  aria-label="LinkedIn"
+                >
+                  <LinkedInIcon />
+                </a>
+              )}
+              {profile.leetcode_url && (
+                <a
+                  href={profile.leetcode_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-social-btn"
+                  aria-label="Coding Profile"
+                >
+                  <CodeDiamondIcon />
+                </a>
+              )}
+              {profile.instagram_url && (
+                <a
+                  href={profile.instagram_url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="contact-social-btn"
+                  aria-label="Instagram"
+                >
+                  <InstagramIcon />
+                </a>
+              )}
             </div>
           </article>
 

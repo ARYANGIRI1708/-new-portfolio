@@ -27,17 +27,13 @@ def _build_profile_response() -> ProfileOut:
     hero = get_singleton("hero_content")
     socials = {row["platform"]: row["url"] for row in list_records("social_links")}
 
-    avatar_url = (
-        profile.get("avatar_url")
-        or get_public_asset_url(settings.supabase_profile_image_path)
-        or "/profile.jpg"
-    )
-    resume_url = profile.get("resume_url") or get_public_asset_url(settings.supabase_resume_path)
+    avatar_url = profile.get("avatar_url") or ""
+    resume_url = profile.get("resume_url") or None
 
     return ProfileOut(
         id=profile.get("id"),
         full_name=profile.get("full_name", hero.get("headline_name", "Aryan Giri")),
-        role_badge=hero.get("role_badge") or profile.get("role_badge", "Aspiring Software Developer"),
+        role_badge=hero.get("role_badge") or profile.get("role_badge", "Aspiring AI/ML Engineer"),
         headline_prefix=hero.get("headline_prefix") or profile.get("headline_prefix", "Hi, I'm"),
         headline_degree=hero.get("headline_degree") or profile.get("headline_degree", "B.Tech CSE (AI & ML)"),
         summary=hero.get("summary") or profile.get("summary", ""),
@@ -48,10 +44,10 @@ def _build_profile_response() -> ProfileOut:
         phone=profile.get("phone"),
         avatar_url=avatar_url,
         resume_url=resume_url,
-        github_url=socials.get("github") or profile.get("github_url") or "https://github.com/",
-        linkedin_url=socials.get("linkedin") or profile.get("linkedin_url") or "https://linkedin.com/",
-        leetcode_url=socials.get("leetcode") or profile.get("leetcode_url") or "https://leetcode.com/",
-        instagram_url=socials.get("instagram") or profile.get("instagram_url") or "https://instagram.com/",
+        github_url=socials.get("github") or profile.get("github_url") or "",
+        linkedin_url=socials.get("linkedin") or profile.get("linkedin_url") or "",
+        leetcode_url=socials.get("leetcode") or profile.get("leetcode_url") or "",
+        instagram_url=socials.get("instagram") or profile.get("instagram_url") or "",
     )
 
 

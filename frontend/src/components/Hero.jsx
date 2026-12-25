@@ -34,15 +34,24 @@ export function Hero({
   const primaryLabel = hero?.primary_cta_label || 'Download Resume';
   const secondaryLabel = hero?.secondary_cta_label || 'Contact Me';
 
-  const resolvedSocials =
+  const resolvedSocials = (
     socialLinks.length > 0
       ? socialLinks
       : [
-          { id: 'gh', label: 'GitHub', url: profile.github_url, icon_key: 'github' },
-          { id: 'li', label: 'LinkedIn', url: profile.linkedin_url, icon_key: 'linkedin' },
-          { id: 'lc', label: 'Coding Profile', url: profile.leetcode_url, icon_key: 'code' },
-          { id: 'ig', label: 'Instagram', url: profile.instagram_url, icon_key: 'instagram' },
-        ];
+          profile.github_url && { id: 'gh', label: 'GitHub', url: profile.github_url, icon_key: 'github' },
+          profile.linkedin_url && { id: 'li', label: 'LinkedIn', url: profile.linkedin_url, icon_key: 'linkedin' },
+        ].filter(Boolean)
+  ).filter((link) => Boolean(link?.url));
+
+  const initials = (displayName || 'AG')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('') || 'AG';
+
+  const hasCustomAvatar = Boolean(profile.avatar_url) && profile.avatar_url !== '/profile.jpg';
+  const hasResume = Boolean(profile.resume_url);
 
   return (
     <section id="home" className="hero">
@@ -84,18 +93,20 @@ export function Hero({
           <p className="hero__subtitle">{summary}</p>
 
           <div className="hero__actions">
-            <button
-              type="button"
-              className="btn btn--primary"
-              onClick={onDownloadResume}
-            >
-              <DownloadIcon className="btn__icon" />
-              <span>{primaryLabel}</span>
-            </button>
+            {hasResume && (
+              <button
+                type="button"
+                className="btn btn--primary"
+                onClick={onDownloadResume}
+              >
+                <DownloadIcon className="btn__icon" />
+                <span>{primaryLabel}</span>
+              </button>
+            )}
 
             <button
               type="button"
-              className="btn btn--secondary"
+              className={hasResume ? 'btn btn--secondary' : 'btn btn--primary'}
               onClick={onContactClick}
             >
               <MailIcon className="btn__icon" />
@@ -131,11 +142,21 @@ export function Hero({
           <div className="hero__accent-pill" aria-hidden="true" />
 
           <div className="hero__circle-frame">
-            <img
-              src={profile.avatar_url || '/profile.jpg'}
-              alt={`${displayName} portrait`}
-              className="hero__avatar"
-            />
+            {hasCustomAvatar ? (
+              <img
+                src={profile.avatar_url}
+                alt={`${displayName} portrait`}
+                className="hero__avatar"
+              />
+            ) : (
+              <div
+                className="hero__avatar-initials"
+                role="img"
+                aria-label={`${displayName} initials ${initials}`}
+              >
+                {initials}
+              </div>
+            )}
             <div className="hero__circle-ring" aria-hidden="true" />
           </div>
         </div>
