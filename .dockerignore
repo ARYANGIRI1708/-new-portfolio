@@ -1,0 +1,26 @@
+# Secrets & local runtime files (NEVER copy into Docker image)
+.env
+.env.*
+!.env.example
+**/.admin_credentials.json
+**/*.admin_credentials.json
+
+# Python
+backend/.venv/
+backend/uploads/
+**/__pycache__/
+**/*.pyc
+
+# Node
+frontend/node_modules/
+frontend/dist/
+node_modules/
+
+# Git / OS / Editor
+.git/
+.gitignore
+.vscode/
+.idea/
+*.log
+.DS_Store
+Thumbs.db

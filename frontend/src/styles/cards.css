@@ -1,0 +1,134 @@
+.cards-section {
+  width: 100%;
+  background-color: var(--surface-page);
+  padding: 28px 0 36px;
+  transition: background-color 0.28s ease;
+}
+
+.cards-section__inner {
+  max-width: var(--container-max);
+  margin: 0 auto;
+  padding: 0 36px;
+}
+
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.summary-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  background-color: var(--surface-card);
+  border: 1px solid var(--border-card);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px 20px 20px;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  text-align: left;
+  min-height: 112px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    border-color 0.25s ease,
+    background-color 0.28s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(49, 91, 145, 0.35);
+}
+
+.summary-card__icon-wrap {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  background-color: var(--surface-icon-badge);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.28s ease;
+}
+
+.summary-card__icon-wrap svg {
+  width: 24px;
+  height: 24px;
+}
+
+.summary-card__body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-right: 22px;
+  min-width: 0;
+}
+
+.summary-card__title {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--text-card-title);
+  line-height: 1.25;
+}
+
+.summary-card__desc {
+  font-size: 0.815rem;
+  line-height: 1.42;
+  color: var(--text-card-body);
+}
+
+.summary-card__arrow {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--surface-arrow-btn);
+  color: #ffffff;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.18s ease, background-color 0.28s ease;
+}
+
+.summary-card:hover .summary-card__arrow {
+  transform: translateX(2px);
+}
+
+.summary-card__arrow svg {
+  width: 13px;
+  height: 13px;
+}
+
+@media (max-width: 1120px) {
+  .cards-section__inner {
+    padding: 0 24px;
+  }
+
+  .cards-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+}
+
+@media (max-width: 600px) {
+  .cards-section {
+    padding: 20px 0 28px;
+  }
+
+  .cards-section__inner {
+    padding: 0 16px;
+  }
+
+  .cards-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+}

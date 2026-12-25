@@ -1,0 +1,50 @@
+services:
+  - type: web
+    name: aryan-giri-portfolio
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_NAME
+        value: Aryan Giri Portfolio API
+      - key: API_PREFIX
+        value: /api
+      - key: SUPABASE_STORAGE_BUCKET
+        value: portfolio-media
+      - key: MAX_IMAGE_SIZE_MB
+        value: "5"
+      - key: MAX_PDF_SIZE_MB
+        value: "10"
+      - key: ADMIN_SESSION_TTL_MINUTES
+        value: "60"
+      - key: ADMIN_LOGIN_MAX_ATTEMPTS
+        value: "5"
+      - key: ADMIN_LOGIN_WINDOW_SECONDS
+        value: "300"
+      - key: VITE_API_BASE_URL
+        value: ""
+      - key: SUPABASE_URL
+        sync: false
+      - key: SUPABASE_ANON_KEY
+        sync: false
+      - key: SUPABASE_SERVICE_ROLE_KEY
+        sync: false
+      - key: SUPABASE_DATABASE_URL
+        sync: false
+      - key: ADMIN_API_KEY
+        sync: false
+      - key: ADMIN_SECRET_KEY
+        sync: false
+      - key: ADMIN_RECOVERY_KEY
+        sync: false
+      - key: RESEND_API_KEY
+        sync: false
+      - key: RESEND_FROM_EMAIL
+        sync: false
+      - key: CONTACT_RECIPIENT_EMAIL
+        sync: false
+      - key: CORS_ORIGINS
+        sync: false

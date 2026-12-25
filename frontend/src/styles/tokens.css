@@ -1,0 +1,119 @@
+/* ==========================================================================
+   DESIGN TOKENS — Exact Reference Specification
+   ========================================================================== */
+
+:root {
+  /* Core Reference Palette */
+  --color-navy-primary: #0b1f3a;
+  --color-navy-deep: #071426;
+  --color-accent-blue: #315b91;
+  --color-accent-blue-light: #a9c7f0;
+  --color-accent-blue-soft: #e6effa;
+  --color-bg: #f5f7fa;
+  --color-white: #ffffff;
+  --color-text-primary: #172b45;
+  --color-text-muted: #718096;
+
+  /* Typography */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 9999px;
+
+  /* Shadows */
+  --shadow-card: 0 4px 18px rgba(11, 31, 58, 0.055);
+  --shadow-card-hover: 0 10px 26px rgba(11, 31, 58, 0.11);
+  --shadow-btn: 0 4px 12px rgba(11, 31, 58, 0.18);
+
+  /* Layout */
+  --container-max: 1280px;
+  --navbar-height: 70px;
+}
+
+/* Light Theme (Default — Exact Top Reference Panel) */
+[data-theme='light'] {
+  --surface-page: var(--color-bg);
+  --surface-navbar: var(--color-navy-primary);
+  --surface-hero: var(--color-white);
+  --surface-card: var(--color-white);
+  --surface-wave: #e9f1fc;
+  --surface-wave-secondary: #f2f6fd;
+  --surface-circle: #a9c7f0;
+  --surface-badge: #e6effa;
+  --surface-stripe-dark: #0b1f3a;
+  --surface-stripe-light: #bdd5f5;
+  --surface-pill-accent: #0b1f3a;
+  --surface-dot: #6688bc;
+  --surface-icon-badge: #0b1f3a;
+  --surface-arrow-btn: #0b1f3a;
+  --surface-btn-primary: #0b1f3a;
+  --surface-btn-primary-hover: #133158;
+  --surface-btn-secondary: #ffffff;
+  --surface-btn-secondary-hover: #f0f4fa;
+  --surface-toggle-track: #5c82b6;
+  --surface-modal: #ffffff;
+
+  --text-navbar: #ffffff;
+  --text-navbar-muted: rgba(255, 255, 255, 0.88);
+  --text-heading: #172b45;
+  --text-accent: #315b91;
+  --text-subtitle: #3e526b;
+  --text-badge: #1e3f72;
+  --text-card-title: #0b1f3a;
+  --text-card-body: #4a5b72;
+  --text-social: #0b1f3a;
+  --text-btn-primary: #ffffff;
+  --text-btn-secondary: #0b1f3a;
+
+  --border-card: #e3eaf3;
+  --border-btn-secondary: #0b1f3a;
+  --border-modal: #dce5f0;
+}
+
+/* Dark Theme (Exact Bottom Reference Panel) */
+[data-theme='dark'] {
+  --surface-page: var(--color-navy-deep);
+  --surface-navbar: #08182e;
+  --surface-hero: #0a1b33;
+  --surface-card: #0f2442;
+  --surface-wave: #0f2747;
+  --surface-wave-secondary: #0c213d;
+  --surface-circle: #173660;
+  --surface-badge: #2c5286;
+  --surface-stripe-dark: #071426;
+  --surface-stripe-light: #16335b;
+  --surface-pill-accent: #183a68;
+  --surface-dot: #4b70a5;
+  --surface-icon-badge: #193b6a;
+  --surface-arrow-btn: #3b69a6;
+  --surface-btn-primary: #4572b2;
+  --surface-btn-primary-hover: #5381c2;
+  --surface-btn-secondary: transparent;
+  --surface-btn-secondary-hover: rgba(255, 255, 255, 0.08);
+  --surface-toggle-track: #3e69a4;
+  --surface-modal: #0e223f;
+
+  --text-navbar: #ffffff;
+  --text-navbar-muted: rgba(255, 255, 255, 0.82);
+  --text-heading: #ffffff;
+  --text-accent: #6894d2;
+  --text-subtitle: #cbd5e1;
+  --text-badge: #ffffff;
+  --text-card-title: #ffffff;
+  --text-card-body: #a6bad4;
+  --text-social: #ffffff;
+  --text-btn-primary: #ffffff;
+  --text-btn-secondary: #ffffff;
+
+  --border-card: #1d3a62;
+  --border-btn-secondary: rgba(255, 255, 255, 0.72);
+  --border-modal: #21406b;
+
+  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.42);
+  --shadow-btn: 0 4px 14px rgba(0, 0, 0, 0.35);
+}

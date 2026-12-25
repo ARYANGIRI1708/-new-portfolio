@@ -1,0 +1,29 @@
+# Environment secrets (never commit .env)
+.env
+.env.*
+!.env.example
+
+# Python
+backend/.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+
+# Local fallback uploads & runtime admin credential store
+backend/uploads/
+backend/.admin_credentials.json
+*.admin_credentials.json
+
+# Node / Vite
+frontend/node_modules/
+frontend/dist/
+node_modules/
+dist/
+*.log
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
