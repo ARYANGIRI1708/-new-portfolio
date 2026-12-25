@@ -9,14 +9,15 @@
   --color-accent-blue: #315b91;
   --color-accent-blue-light: #a9c7f0;
   --color-accent-blue-soft: #e6effa;
-  --color-bg: #f5f7fa;
+  --color-bg: #f3f6fb;
   --color-white: #ffffff;
-  --color-text-primary: #172b45;
-  --color-text-muted: #718096;
+  --color-text-primary: #10243f;
+  --color-text-muted: #556780;
 
   /* Typography */
   --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   /* Radii */
   --radius-sm: 8px;
@@ -25,9 +26,9 @@
   --radius-pill: 9999px;
 
   /* Shadows */
-  --shadow-card: 0 4px 18px rgba(11, 31, 58, 0.055);
-  --shadow-card-hover: 0 10px 26px rgba(11, 31, 58, 0.11);
-  --shadow-btn: 0 4px 12px rgba(11, 31, 58, 0.18);
+  --shadow-card: 0 2px 6px rgba(11, 31, 58, 0.04), 0 10px 26px rgba(11, 31, 58, 0.06);
+  --shadow-card-hover: 0 8px 18px rgba(11, 31, 58, 0.08), 0 18px 36px rgba(11, 31, 58, 0.12);
+  --shadow-btn: 0 4px 14px rgba(11, 31, 58, 0.22);
 
   /* Layout */
   --container-max: 1280px;
@@ -64,19 +65,20 @@
 
   --text-navbar: #ffffff;
   --text-navbar-muted: rgba(255, 255, 255, 0.88);
-  --text-heading: #172b45;
-  --text-accent: #315b91;
-  --text-subtitle: #3e526b;
-  --text-badge: #1e3f72;
+  --text-heading: #10243f;
+  --text-accent: #275187;
+  --text-subtitle: #334a66;
+  --text-badge: #173a6d;
   --text-card-title: #0b1f3a;
-  --text-card-body: #4a5b72;
+  --text-card-body: #43556d;
   --text-social: #0b1f3a;
   --text-btn-primary: #ffffff;
   --text-btn-secondary: #0b1f3a;
 
-  --border-card: #e3eaf3;
+  --border-card: #dce5f1;
+  --border-badge: rgba(49, 91, 145, 0.18);
   --border-btn-secondary: #0b1f3a;
-  --border-modal: #dce5f0;
+  --border-modal: #d2deed;
 }
 
 /* Dark Theme (Exact Bottom Reference Panel) */
@@ -103,22 +105,23 @@
   --surface-modal: #0e223f;
 
   --text-navbar: #ffffff;
-  --text-navbar-muted: rgba(255, 255, 255, 0.82);
-  --text-heading: #ffffff;
-  --text-accent: #6894d2;
-  --text-subtitle: #cbd5e1;
-  --text-badge: #ffffff;
-  --text-card-title: #ffffff;
-  --text-card-body: #a6bad4;
-  --text-social: #ffffff;
+  --text-navbar-muted: rgba(255, 255, 255, 0.84);
+  --text-heading: #f8fbff;
+  --text-accent: #7aa8e6;
+  --text-subtitle: #c8d7ea;
+  --text-badge: #f0f6ff;
+  --text-card-title: #f8fbff;
+  --text-card-body: #b0c4de;
+  --text-social: #f0f6ff;
   --text-btn-primary: #ffffff;
   --text-btn-secondary: #ffffff;
 
-  --border-card: #1d3a62;
+  --border-card: #1f3f6a;
+  --border-badge: rgba(122, 168, 230, 0.3);
   --border-btn-secondary: rgba(255, 255, 255, 0.72);
-  --border-modal: #21406b;
+  --border-modal: #244775;
 
-  --shadow-card: 0 6px 20px rgba(0, 0, 0, 0.28);
-  --shadow-card-hover: 0 12px 30px rgba(0, 0, 0, 0.42);
-  --shadow-btn: 0 4px 14px rgba(0, 0, 0, 0.35);
+  --shadow-card: 0 4px 10px rgba(0, 0, 0, 0.22), 0 12px 28px rgba(0, 0, 0, 0.28);
+  --shadow-card-hover: 0 10px 22px rgba(0, 0, 0, 0.32), 0 20px 40px rgba(0, 0, 0, 0.44);
+  --shadow-btn: 0 4px 16px rgba(0, 0, 0, 0.38);
 }

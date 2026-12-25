@@ -71,16 +71,18 @@
 
 .summary-card__title {
   font-family: var(--font-display);
-  font-size: 1rem;
+  font-size: 1.04rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--text-card-title);
   line-height: 1.25;
   transition: color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .summary-card__desc {
-  font-size: 0.815rem;
-  line-height: 1.42;
+  font-family: var(--font-body);
+  font-size: 0.83rem;
+  line-height: 1.48;
   color: var(--text-card-body);
   transition: color var(--theme-transition-duration) var(--theme-transition-ease);
 }

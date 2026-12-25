@@ -15,6 +15,9 @@ html {
 
 body {
   font-family: var(--font-body);
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  line-height: 1.55;
   background-color: var(--surface-page);
   color: var(--text-heading);
   min-height: 100vh;
@@ -22,6 +25,16 @@ body {
     background-color var(--theme-transition-duration) var(--theme-transition-ease),
     color var(--theme-transition-duration) var(--theme-transition-ease);
   overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-display);
+  text-wrap: balance;
 }
 
 button,

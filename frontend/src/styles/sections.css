@@ -29,8 +29,8 @@
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
-  margin-bottom: 34px;
+  gap: 12px;
+  margin-bottom: 38px;
 }
 
 .section-heading__pill {
@@ -40,23 +40,26 @@
   padding: 5px 13px;
   border-radius: var(--radius-pill);
   background-color: var(--surface-badge);
+  border: 1px solid var(--border-badge);
   color: var(--text-badge);
-  font-size: 0.78rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   transition:
     background-color var(--theme-transition-duration) var(--theme-transition-ease),
+    border-color var(--theme-transition-duration) var(--theme-transition-ease),
     color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
 .section-heading__title {
   font-family: var(--font-display);
-  font-size: clamp(1.65rem, 2.5vw, 2.15rem);
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.028em;
   color: var(--text-card-title);
-  line-height: 1.2;
+  line-height: 1.15;
   transition: color var(--theme-transition-duration) var(--theme-transition-ease);
 }
 
@@ -66,10 +69,14 @@
 }
 
 .section-heading__bar {
-  width: 48px;
-  height: 3.5px;
+  width: 56px;
+  height: 4px;
   border-radius: var(--radius-pill);
-  background-color: var(--color-accent-blue);
+  background: linear-gradient(90deg, var(--color-navy-primary) 0%, var(--color-accent-blue) 100%);
+}
+
+[data-theme='dark'] .section-heading__bar {
+  background: linear-gradient(90deg, var(--color-accent-blue) 0%, #7aa8e6 100%);
 }
 
 /* Shared Card Surface */
@@ -104,25 +111,27 @@
 
 .about-card__label {
   display: inline-block;
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.07em;
   color: var(--text-accent);
   margin-bottom: 10px;
 }
 
 .about-card__title {
   font-family: var(--font-display);
-  font-size: 1.08rem;
+  font-size: 1.12rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--text-card-title);
   margin-bottom: 10px;
 }
 
 .about-card__text {
-  font-size: 0.92rem;
-  line-height: 1.65;
+  font-size: 0.94rem;
+  line-height: 1.68;
   color: var(--text-card-body);
 }
 
@@ -131,7 +140,7 @@
    -------------------------------------------------------------------------- */
 .education-list {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 20px;
 }
 
@@ -180,12 +189,15 @@
 }
 
 .education-card__period {
-  padding: 3px 10px;
+  padding: 3px 11px;
   border-radius: var(--radius-pill);
   background-color: var(--surface-badge);
+  border: 1px solid var(--border-badge);
   color: var(--text-badge);
-  font-size: 0.76rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.02em;
 }
 
 .education-card__institution {
@@ -205,41 +217,59 @@
    -------------------------------------------------------------------------- */
 .skills-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
 }
 
 .skill-group__title {
   font-family: var(--font-display);
-  font-size: 1.04rem;
+  font-size: 1.08rem;
   font-weight: 700;
+  letter-spacing: -0.015em;
   color: var(--text-card-title);
   margin-bottom: 16px;
-  padding-bottom: 10px;
+  padding-bottom: 11px;
   border-bottom: 1px solid var(--border-card);
 }
 
 .skill-items {
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 10px;
 }
 
 .skill-item__row {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 6px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-page);
+  border: 1px solid var(--border-card);
+  border-left: 3px solid var(--color-accent-blue);
+  transition:
+    background-color var(--theme-transition-duration) var(--theme-transition-ease),
+    border-color var(--theme-transition-duration) var(--theme-transition-ease),
+    transform 0.16s ease;
+}
+
+.skill-item__row:hover {
+  transform: translateX(3px);
+  border-color: var(--border-badge);
+  border-left-color: var(--color-accent-blue);
 }
 
 .skill-item__name {
-  font-size: 0.9rem;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
   font-weight: 600;
+  letter-spacing: -0.008em;
   color: var(--text-card-title);
 }
 
 .skill-item__level {
-  font-size: 0.78rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
   font-weight: 600;
   color: var(--text-accent);
 }
@@ -422,7 +452,9 @@
   margin-top: auto;
   padding-top: 12px;
   border-top: 1px solid var(--border-card);
-  font-size: 0.82rem;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 500;
   color: var(--text-card-body);
 }
 
@@ -497,10 +529,11 @@
 }
 
 .contact-detail__label {
-  font-size: 0.76rem;
-  font-weight: 700;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 600;
   text-transform: uppercase;
-  letter-spacing: 0.03em;
+  letter-spacing: 0.06em;
   color: var(--text-card-body);
 }
 
@@ -578,6 +611,7 @@
   }
 
   .about-grid,
+  .education-list,
   .skills-grid,
   .certs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
